@@ -47,6 +47,7 @@
 |---|---|---|---|
 | G9 | Evaluation strict, pedagogical, or pragmatic? | | |
 | G10 | On a score regression, does the ratchet warn (`warn`), block (`block`), or trigger automatic repair (`repair`)? | | |
+| G10b | Evaluation cadence: once per **wave** of features (`wave`, cheaper: one evaluation for several features), or after every feature (`feature`, catches a regression before the next feature builds on it — prefer it with ratchet `block`)? | | |
 
 ## Gate E — Per feature (during plan; recurring)
 
@@ -59,5 +60,5 @@
 Strict TDD · strict Clean Architecture (5 layers) · every library via an adapter
 · local environment with ephemeral infrastructure in tests · 100% blocking
 coverage · conventional commits required (one per task) · pedagogical evaluation
-· ratchet on `repair` · 13 mandatory skills unless an obvious inapplicability is
+· evaluation once per wave · ratchet on `repair` · 13 mandatory skills unless an obvious inapplicability is
 recorded.

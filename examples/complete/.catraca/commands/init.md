@@ -7,7 +7,7 @@ filled in.
 ## Gates A–E and what each writes
 
 The phases are named **Gate A–E**; their individual sub-questions are numbered
-**G1–G12**. This is the canonical mapping (referenced by `/catraca.status` when
+**G1–G12** (plus G2b and G10b). This is the canonical mapping (referenced by `/catraca.status` when
 reconciling reviews):
 
 | Gate | Sub-questions | Writes |
@@ -15,7 +15,7 @@ reconciling reviews):
 | A — Product | G1 | `product.md` |
 | B — Platform & architecture | G2, G2b, G3, G4 | `architecture.md` |
 | C — Method rigor | G5–G8 | `method.md` |
-| D — Evaluation | G9, G10 | `method.md` (eval mode), `ratchet.json` (`mode`) |
+| D — Evaluation | G9, G10, G10b | `method.md` (eval mode, cadence), `ratchet.json` (`mode`) |
 | E — Per feature | G11 (roadmap), G12 (specs) | `roadmap.md`, `specs/` (in `/catraca.plan`) |
 
 ## Step 0 — Detect the mode
@@ -69,7 +69,7 @@ Fill `architecture.md` from Gate B (G2, G2b, G3, G4):
 
 ## Step 4 — Method
 
-Fill `method.md` from G5–G10:
+Fill `method.md` from G5–G10b:
 
 - the rigor-profile table with an "Origin" column (user answer / `[assumed]` /
   prompt);

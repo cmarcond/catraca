@@ -1,12 +1,25 @@
 # /catraca.evaluate — Adherence Rubric + Ratchet
 
-Evaluates **one implemented feature**. Preconditions: the feature's tasks are
-complete, suite green. Outputs: `evaluation/NNN-slug.md` + updated
-`ratchet.json`.
+Evaluates **one wave** of implemented features (cadence `wave`, the default)
+or **one feature** (cadence `feature`); see `method.md`, G10b. Preconditions:
+the tasks of every feature in the wave are complete, suite green. Outputs: one
+`evaluation/NNN-slug.md` per feature + updated `ratchet.json`.
+
+> **No cadence recorded?** A project installed before G10b has no "Evaluation
+> cadence" row in `method.md`: treat it as `feature` (the previous behavior)
+> until the user answers G10b — `/catraca.status` proposes it as a review.
+
+> **Why per wave.** Each evaluation is a full clean-context pass (suite,
+> coverage, directed mutations, rubric). Run per feature, and again after each
+> repair, it dominates the project's cost. A wave runs it once for several
+> features; the per-task gates (suite, coverage, hooks) keep running on every
+> commit in between. The price: a lesson recorded in a rubric reaches the next
+> wave, not the next feature.
 
 > **The ratchet has three modes** (set at Gate D, stored in `ratchet.json`):
 > `warn` records the regression and continues; `block` halts and reports;
-> `repair` attaches repair tasks and re-evaluates once. The `buffer` (default
+> `repair` attaches repair tasks and re-evaluates once (with the next
+> evaluation, under cadence `wave`). The `buffer` (default
 > 0.05) is a tolerance band: a score between `best − buffer` and `best` is not a
 > regression. See Step 3. (Ratchet, gate proof, and other terms: `../glossary.md`.)
 
@@ -16,20 +29,27 @@ Run and capture a summarized output:
 
 1. the full test suite;
 2. the coverage report;
-3. `git log --oneline` of the feature's commits;
+3. `git log --oneline` of each feature's commits;
 4. an import inspection of the new units, per layer (against the table in
    `architecture.md`).
 
-## Step 2 — Score the feature (independently)
+Under cadence `wave`, run the suite and the coverage report **once**, at HEAD
+after the wave's last feature; that measurement is the `coverage` dimension of
+every feature in the wave (and of any feature re-evaluated with it). The `git
+log` and the import inspection stay per feature.
+
+## Step 2 — Score the features (independently)
 
 The implementer must not grade its own work — that is **self-preference bias**,
 the most-cited weakness of self-evaluation. The score of record is produced by an
 **independent evaluator** that never saw the implementation conversation.
 
 **Who scores.** A clean-context evaluator — in Claude Code, the Task tool; better
-still, a separate model. It receives **only**:
+still, a separate model. **One evaluator for the whole wave**: it scores every
+feature of the wave — **plus** any earlier feature marked `⟳ re-evaluation
+pending` — in the same pass, one rubric each. It receives **only**:
 
-- the feature spec and the declared skills (their SKILL.md files);
+- the specs of those features and their declared skills (SKILL.md files);
 - the code and the project's `architecture.md`;
 - the verification commands (suite, coverage, `git log`, import inspection);
 - the scoring formula in `evaluation/README.md`.
@@ -57,7 +77,9 @@ scratch:
    on an unjustified violation; pedagogical penalizes and explains; pragmatic
    does not penalize a justified one. In pedagogical mode a violation already
    noted as a lesson in an earlier feature is a **recurrence** and is penalized
-   more.
+   more — under cadence `wave`, only a lesson recorded in an **earlier wave's**
+   rubric counts; the same violation repeated by features of one wave is an
+   ordinary violation in each, not a recurrence.
 5. Give the **verdict**: `adherent` / `partial` / `non-adherent`.
 
 **Disagreement.** The implementer may keep a quick self-score, but the
@@ -84,16 +106,25 @@ Follow `evaluation/README.md`:
    - `mode: repair` ⇒ append repair tasks (R1, R2…) to `tasks/NNN-*.md`, one per
      degraded dimension (red = evidence of the regression; green = the fix;
      refactor under green), run them through the normal cycle in `implement.md`,
-     and **re-evaluate once**. Recovered ⇒ continue; still below ⇒ HALT (the
-     user decides: consciously lower the floor or direct a new repair). Repair
+     and **re-evaluate once**: under cadence `feature`, right away; under
+     cadence `wave`, **not right away** — the repaired feature is re-scored
+     together with the next wave's evaluation (or, after the last wave, in one
+     closing evaluation of every feature still pending re-evaluation). Keep its
+     "evaluated" box checked and append `⟳ re-evaluation pending` to its Status
+     in the roadmap (removed when it is re-evaluated); the work continues.
+     Recovered ⇒ continue; still below ⇒ HALT (the
+     user decides: consciously lower the floor or direct a new repair; a new
+     repair is re-evaluated like the first — with the next wave under cadence
+     `wave`). Repair
      adherence, never revert behavior; historical dimensions (`test_first`,
      `commit_discipline` of already-written code) cannot be repaired — because
      git history is immutable — so record the debt instead.
-3. update `last_check_at` and the feature's verdict.
+3. update `last_check_at` and each feature's verdict.
 
 ## Step 4 — Closure
 
-- Update `roadmap.md` (the "evaluated" checkbox).
+- Update `roadmap.md` (the "evaluated" checkbox of each feature in the wave).
 - Summarize for the user: verdict, scores, violations, and (pedagogical mode)
-  the learning notes.
-- Next action: the next feature in the roadmap, or the end of the roadmap.
+  the learning notes — per feature, in one report for the wave.
+- Next action: the first feature of the next wave, or the end of the roadmap
+  (with the closing re-evaluation, if any repair is pending).

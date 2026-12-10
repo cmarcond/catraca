@@ -1,7 +1,8 @@
 # Evaluation — How to Evaluate Adherence to the Method
 
 One rubric per feature, `NNN-slug.md` (same number as the spec), filled in by
-`/catraca.evaluate` at the end of the implementation. Use `RUBRIC-TEMPLATE.md`.
+`/catraca.evaluate` when the feature's wave is evaluated (or at the end of the
+feature, under cadence `feature`). Use `RUBRIC-TEMPLATE.md`.
 
 ## Principles
 
@@ -126,7 +127,8 @@ After each evaluation:
    `commit_discipline` of already-written code are past facts (git history is
    immutable). Record the debt in the rubric and apply the rigor from there on;
    don't fake the score.
-4. **One cycle only**: run the R tasks, re-evaluate once. Recovered the floor →
+4. **One cycle only**: run the R tasks, re-evaluate once (under cadence `wave`,
+   together with the next wave — see `commands/evaluate.md`, Step 3). Recovered the floor →
    the ratchet is up to date. Still below → **HALT**: report to the user, who
    decides between accepting the new level (consciously lowering the floor,
    recording it in `questions.md`) or directing another repair.

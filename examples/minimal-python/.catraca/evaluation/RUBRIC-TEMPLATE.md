@@ -3,6 +3,7 @@
 > Filled in by `/catraca.evaluate`. Each line requires verifiable evidence.
 
 Spec: `../specs/NNN-slug.md` · Date: <!-- ISO --> · Evaluation mode: <!-- strict/pedagogical/pragmatic -->
+Wave: <!-- N --> · Re-evaluation after repair: <!-- no / yes (R1…) -->
 
 ## Per declared skill
 
@@ -61,7 +62,7 @@ Commits: <!-- hashes + messages -->
 
 - [ ] `ratchet.json` updated (higher scores recorded)
 - [ ] Regressions? <!-- none | list dimension: before → now; action taken
-      per the warn/block mode -->
+      per the warn/block/repair mode -->
 
 ## Pedagogical notes
 

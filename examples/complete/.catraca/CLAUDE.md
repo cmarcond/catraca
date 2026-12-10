@@ -40,8 +40,10 @@ Unfamiliar term? See `glossary.md`.
   third-party libraries only through an adapter.
 - **State is Markdown.** Progress lives in the checkboxes in `tasks/` and the
   files in `evaluation/`. Don't create parallel state.
-- **Evidence before "done".** A feature only closes with a filled rubric in
-  `evaluation/` and an updated `ratchet.json`.
+- **Evidence before "done".** A feature is only "done" once evaluated — alone
+  or with its wave (cadence in `method.md`, G10b): a filled rubric in
+  `evaluation/` and an updated `ratchet.json`. Under cadence `wave`, move on to
+  the next feature of the wave without evaluating in between.
 
 ## HALT — stop and ask the user when
 

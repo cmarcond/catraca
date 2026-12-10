@@ -50,8 +50,10 @@ initial prompt
                            each proven by a deliberate rejection; then, per
                            product feature: red/green/refactor tasks + code +
                            commits
-   └─ /catraca.evaluate  rubric with evidence + ratchet.json
-   └─ (repeat implement/evaluate per feature until the roadmap is done)
+   └─ /catraca.evaluate  once per wave of features: rubric with evidence per
+                           feature + ratchet.json
+   └─ (repeat implement per feature, evaluate per wave, until the roadmap is
+       done)
 
 /catraca.status          at any time: where we are, the next action, and
                            reconciliation of reviewed decisions
@@ -71,22 +73,24 @@ initial prompt
   small commits required or recommended.
 - **Gate D**: evaluation mode — strict, pedagogical, or pragmatic; ratchet on
   regression — warn (`warn`), block (`block`), or trigger automatic repair
-  (`repair` — R tasks in the feature's list + one re-evaluation; if it doesn't
-  recover, it hands back to the user).
+  (`repair` — R tasks in the feature's list + one re-evaluation, together with
+  the next wave; if it doesn't recover, it hands back to the user); and the
+  evaluation cadence — once per wave of features (default) or after every
+  feature.
 - **Gate E** (per feature): confirmation of the roadmap and the acceptance
   criteria.
 
 Always one gate at a time; answers go to `.catraca/questions.md`.
 
 > **Gate naming.** The phases are named **Gate A–E**; their individual
-> sub-questions are numbered **G1–G12**. `questions.md` carries the mapping of
+> sub-questions are numbered **G1–G12** (plus G2b and G10b). `questions.md` carries the mapping of
 > which sub-question writes which artifact.
 
 ## 5. Auto mode
 
 No questions. The agent adopts the canonical profile — strict TDD, 5 layers,
 every library behind an adapter, 100% blocking coverage, conventional commits
-one per task, pedagogical evaluation, ratchet on warn — and records each
+one per task, pedagogical evaluation once per wave, ratchet on repair — and records each
 assumption as `[assumed YYYY-MM-DD]` in `questions.md`. It pauses only on HALT:
 an unresolvable ambiguity, 3+ consecutive failures of the same test, a ratchet
 regression in block mode, or an unforeseen dependency.

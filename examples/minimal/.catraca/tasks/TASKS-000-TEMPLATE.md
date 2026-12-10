@@ -91,7 +91,7 @@ installed as a service on the machine.)
 - [ ] the proofs recorded (command outputs) for the rubric
 - [ ] commit `chore: ...` (if an adjustment is left over)
 
-### T-final — Feature evaluation
+### T-final — Feature evaluation (wave 0: evaluated alone, before feature 001)
 
 - [ ] rubric filled in `../evaluation/000-quality-pipeline.md`
       (the `quality-pipeline` Test Checklist: a gate rejects by convention;

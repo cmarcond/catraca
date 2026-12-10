@@ -20,9 +20,16 @@ Preconditions: `product.md`, `architecture.md`, `method.md` filled in
    presupposes a created poll, which presupposes a logged-in user).
 4. Number them `001, 002, …` and fill the table in `roadmap.md` with a "Depends
    on" column and the ordering notes (001 depends on 000).
+5. **Group them into waves** (the "Wave" column). A wave is a run of 1–4
+   (preferably 2–4) consecutive features that close at a natural integration point (they can be
+   used together); feature 000 is wave 0, alone. With cadence `wave`
+   (`method.md`, G10b) the independent evaluation runs **once per wave**, not
+   per feature — each evaluation is a full clean-context pass (suite, coverage,
+   mutations, rubric), so evaluating per feature multiplies its cost. With
+   cadence `feature`, every feature is its own wave.
 
 **Gate E/G11 (guided):** present the roadmap and ask for confirmation of the
-list and the order. Record it in `questions.md`. **Auto:** record the roadmap as
+list, the order, and the waves. Record it in `questions.md`. **Auto:** record the roadmap as
 `[assumed]` and continue.
 
 ## Step 2 — One spec per feature

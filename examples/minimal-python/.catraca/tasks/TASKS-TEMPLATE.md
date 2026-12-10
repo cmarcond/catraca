@@ -24,7 +24,7 @@ Layer: <!-- domain | data | presentation | validation | infra | main -->
 - [ ] **refactor** —
 - [ ] gates verified · commit:
 
-### T-final — Feature evaluation
+### T-final — Feature evaluation (with its wave, under cadence `wave`)
 
 - [ ] coverage checked (the profile's target)
 - [ ] rubric filled in `../evaluation/NNN-slug.md` with evidence

@@ -89,7 +89,7 @@ The agent enters the flow:
 
 **Guided mode**: the agent stops at the User Feedback Gates (objective, stack,
 TDD rigor, strict or light Clean Architecture, mandatory skills, commits,
-evaluation, ratchet) and records the answers in `questions.md`.
+evaluation, ratchet, evaluation cadence) and records the answers in `questions.md`.
 
 **Auto mode**: say "auto mode" in the initial prompt; the agent adopts the
 defaults of the method's canonical profile (strict TDD, 5 layers, 100%

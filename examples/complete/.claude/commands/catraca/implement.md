@@ -52,7 +52,8 @@ Create `tasks/NNN-slug.md` from `tasks/TASKS-TEMPLATE.md`:
   criterion it covers;
 - order by layer: domain/data → presentation/validation → infra → main;
 - each task is born with its red/green/refactor sub-items;
-- last task: the feature's evaluation.
+- last task: the feature's evaluation (done with its wave when the cadence is
+  `wave`).
 
 ## Step 3 — Execute each task (the cycle)
 
@@ -90,7 +91,13 @@ even in guided mode is the middle of a feature a pause point.
 
 ## Closing the feature
 
-- All of the feature's checkboxes checked, suite green, coverage at target.
+- All of the feature's checkboxes checked (except T-final, which closes with
+  the evaluation), suite green, coverage at target.
 - Update `roadmap.md` (the "implemented" checkbox).
-- Proceed to `/catraca.evaluate` for the feature — the feature is not "done"
-  without an evaluation.
+- Next step, by the cadence in `method.md` (G10b; no cadence recorded ⇒
+  `feature`, the behavior before G10b existed):
+  - `wave` — if the feature's wave still has features to implement, go to the
+    next one; when the last feature of the wave is implemented, run
+    `/catraca.evaluate` **once for the whole wave**;
+  - `feature` — run `/catraca.evaluate` for this feature.
+- A feature is not "done" until it has been evaluated, alone or with its wave.

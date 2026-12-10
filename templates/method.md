@@ -14,6 +14,7 @@
 | Coverage | | 100% as a blocking gate | |
 | Commits | | conventional commits, one per task, required | |
 | Evaluation | | pedagogical | |
+| Evaluation cadence | | per wave (options: per wave / per feature) | |
 | Ratchet | | repair (options: warn / block / repair) | |
 
 ## Skills in this project

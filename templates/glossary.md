@@ -12,6 +12,9 @@ rather than restating these.
 - **Ratchet**: a one-way regression check. `ratchet.json` stores the best score
   per feature/dimension; a later run below `best − buffer` is flagged. Modes:
   `warn` / `block` / `repair`.
+- **Wave**: a run of consecutive roadmap features evaluated together, once,
+  by one independent evaluator (cadence `wave`, the default; G10b). Feature
+  000 is wave 0. Under cadence `feature` every feature is its own wave.
 - **Buffer**: the ratchet's tolerance band (default `0.05`); a score between
   `best − buffer` and `best` is not a regression.
 - **Safety net**: the green test suite that lets you refactor without fear.
@@ -29,9 +32,10 @@ rather than restating these.
 - **Hard gate**: a non-negotiable checkpoint, enforced not trusted — e.g.
   test-first (production code without a prior failing test is deleted and redone).
 - **Recurrence**: a violation already noted as a lesson in an earlier feature's
-  rubric; in pedagogical mode it is penalized more the second time.
+  rubric (under cadence `wave`: an earlier wave's); in pedagogical mode it is
+  penalized more the second time.
 - **Gates (A–E)**: the User Feedback Gates where user decisions are taken; their
-  sub-questions are numbered G1–G12. Mapping in `commands/init.md`.
+  sub-questions are numbered G1–G12 (plus G2b and G10b). Mapping in `commands/init.md`.
 - **Transversal dimensions**: the four cross-cutting evaluation scores —
   `test_first`, `layer_discipline`, `coverage`, `commit_discipline`. See
   `evaluation/README.md`.

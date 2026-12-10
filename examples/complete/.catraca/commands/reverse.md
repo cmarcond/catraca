@@ -51,7 +51,7 @@ it; mark weak inferences as `[assumed YYYY-MM-DD]`. Record them in
 - **C** TDD strict or pragmatic (does the suite cover each behavior? is there
   red-first in the `git log`?), applicable skills (`skills/index.yaml`), commits
   (the convention in the log);
-- **D** evaluation mode and ratchet.
+- **D** evaluation mode, ratchet, and evaluation cadence (default `wave`).
 
 ## Step 4 — Sample EARS specs (from the tests)
 
